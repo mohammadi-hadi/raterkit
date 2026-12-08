@@ -13,7 +13,7 @@
 </div>
 
 Every benchmark score, every fine-tune, every "our judge agrees with humans
-92% of the time" bottoms out in a pile of human labels — produced by raters
+92% of the time" bottoms out in a pile of human labels, produced by raters
 who may have been careless, biased, tired by the end of the queue, or graded
 against gold that was quietly wrong. None of that is visible in accuracy
 numbers computed on top. raterkit reads the raw ratings and measures each of
@@ -40,7 +40,7 @@ row carries none.
 <!-- /raterkit:demo -->
 
 The row to sit with is `easy-but-skewed`: raters are 90% accurate and agree
-with each other 81% of the time, yet alpha is 0.34 — far below the 0.667
+with each other 81% of the time, yet alpha is 0.34, far below the 0.667
 floor. With 94% of items in one class, raters agree that often by accident;
 the skew, not the raters, is doing the agreeing. Raw agreement percentages
 cannot be compared across datasets with different label distributions, which
@@ -57,25 +57,25 @@ fails if a committed number differs from what the code produces.
 ## 211,225 real ratings, audited
 
 [`examples/goemotions/`](https://github.com/mohammadi-hadi/raterkit/tree/main/examples/goemotions) audits the raw crowd ratings
-behind [GoEmotions](https://aclanthology.org/2020.acl-main.372/) — 211,225
+behind [GoEmotions](https://aclanthology.org/2020.acl-main.372/): 211,225
 ratings by 82 raters over 58,011 Reddit comments, 28 binary emotion labels
 each. Committed results:
 [examples/goemotions/results/goemotions.md](https://github.com/mohammadi-hadi/raterkit/blob/main/examples/goemotions/results/goemotions.md).
 
-- **27 of 28 emotions sit below the 0.667 reliability floor** — the whole
+- **27 of 28 emotions sit below the 0.667 reliability floor**: the whole
   95% CI, not just the point estimate. Only *gratitude* (alpha 0.72) passes;
   the median emotion manages 0.23, and *neutral* itself scores 0.26.
 - **Rater quality spans 0.11 to 0.36** (rater-vs-rest alpha across the 67
-  raters with 300+ ratings) — the noisiest raters agree with their co-raters
+  raters with 300+ ratings): the noisiest raters agree with their co-raters
   at a third of the rate the best ones do, and 20 of 67 sit below 0.20.
 - **The rater count was never enough for the task.** By Spearman-Brown, the
   observed reliability would need ~13 raters per item to yield 0.8-reliable
   aggregated labels; the dataset averages 3.6, which projects to 0.52.
 - 86% of multi-rated comments are contested on at least one emotion, yet
-  raters marked only 1.6% of ratings "very unclear" — disagreement without
+  raters marked only 1.6% of ratings "very unclear": disagreement without
   awareness of disagreement.
 
-None of this says GoEmotions is a scandal — fine-grained emotion is
+None of this says GoEmotions is a scandal. Fine-grained emotion is
 genuinely hard, and the released splits aggregate and filter these raw
 ratings. It says the raw layer under a famous benchmark fails the standard
 reliability bar almost everywhere, measurably and reproducibly.
@@ -90,8 +90,8 @@ Python 3.11+. Runtime dependencies: numpy, pydantic, matplotlib.
 
 ## Quickstart
 
-Log one JSON object per rating — who labeled what, and optionally when, in
-which split, and the item text:
+Log one JSON object per rating (who labeled what, and optionally when, in
+which split, and the item text):
 
 ```json
 {"item_id": "c41", "rater_id": "r07", "label": "toxic", "t": 1718040000, "split": "train", "text": "..."}
@@ -115,11 +115,11 @@ An optional config sets the measurement level (`nominal`, `ordinal`,
 `interval`), the label order, and the target reliability. Alongside
 `report.md` the audit writes `report.json` for pipelines that gate on
 specific numbers. Any check that could not run is listed with the exact
-fields to log to enable it — a skip describes the log file, not the raters.
+fields to log to enable it: a skip describes the log file, not the raters.
 
 An LLM judge is just another rater: give its verdicts a `rater_id` and the
 same audit reports how it agrees with the humans, whether its label
-distribution diverges, and whether it drifts — no special casing needed.
+distribution diverges, and whether it drifts, with no special casing needed.
 
 ## What it checks
 
@@ -146,8 +146,8 @@ above them.
   chi-square survival function matches scipy to 1e-10; Benjamini-Hochberg
   reproduces statsmodels decisions exactly. The library itself depends on
   none of them.
-- **Validation by implantation.** The synthetic projects have defect dials —
-  a spammer, a leaning rater, a competence drift, a gold error rate — and
+- **Validation by implantation.** The synthetic projects have defect dials
+  (a spammer, a leaning rater, a competence drift, a gold error rate), and
   the tests require each probe to recover its dial, stay monotone in it, and
   stay silent on the clean project.
 - **Uncertainty on every number.** Band probes trigger only when the whole
@@ -163,7 +163,7 @@ above them.
   the kappa-paradox literature both show raw agreement rewarding class skew.
   All agreement numbers are Krippendorff's alpha, which handles missing
   ratings, any number of raters, and nominal/ordinal/interval labels in one
-  framework — and reduces to the familiar coefficients where they overlap.
+  framework, and reduces to the familiar coefficients where they overlap.
 - **Innocent bands, not point nulls.** With enough data any rater's marginal
   "significantly" differs from the pool's while meaning nothing. Band probes
   state the interval a healthy project could occupy (bias within 0.10 total
@@ -172,7 +172,7 @@ above them.
   tolerance for cross-split duplicates. All constants live in one place
   ([`probes.py`](https://github.com/mohammadi-hadi/raterkit/blob/main/src/raterkit/probes.py)) and are easy to disagree with.
 - **Raters are compared to the pool, not to a standard.** A rater is rogue
-  when their CI sits below the pool's CI — a claim about this project, not
+  when their CI sits below the pool's CI: a claim about this project, not
   about an absolute bar their domain may not share.
 - **Ambiguity is measured, not punished.** Contested items are reported
   descriptively: persistent disagreement can be signal about the task, not
@@ -187,7 +187,7 @@ above them.
   text or splits, no leakage check; no gold, no gold check.
 - The innocent bands and the 0.667 floor are conventions, not derivations;
   fields differ, and the constants are one file away.
-- Spearman-Brown projections assume added raters behave like existing ones —
+- Spearman-Brown projections assume added raters behave like existing ones:
   an optimistic bound, stated as such in the report.
 - The rogue-rater comparison needs overlap; raters who never co-rate an item
   with others cannot be tested and are counted as untested, not innocent.
