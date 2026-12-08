@@ -242,6 +242,8 @@ resolves to the latest version; structured metadata is in
 }
 ```
 
+Written by [Hadi Mohammadi](https://mohammadi.cv).
+
 ## License
 
 MIT
